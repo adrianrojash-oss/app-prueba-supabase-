@@ -126,7 +126,12 @@ async function loadAdmin(){
  if(!ok){msg("adminNotice","No se pudo recuperar este sorteo. Comprueba tu código de organizador.",true);return}
 }
 $("newGameBtn").addEventListener("click",async()=>{
- game={gameId:uuid(),adminCode:uuid()};saveGame();participants=[];showOrganizer();renderParticipants();
+ const btn=$("newGameBtn");setBusy(btn,true);
+ const candidate={gameId:uuid(),adminCode:uuid()};
+ const {error}=await db.rpc("create_amigo_game",{p_game_id:candidate.gameId,p_admin_code:candidate.adminCode});
+ setBusy(btn,false,"Crear nuevo sorteo");
+ if(error){msg("welcomeNotice","No se pudo crear el sorteo: "+error.message,true);return}
+ game=candidate;saveGame();participants=[];showOrganizer();renderParticipants();
  msg("adminNotice","Sorteo creado. Ahora agrega a los participantes.");
 });
 $("showRecoverBtn").addEventListener("click",()=>$("recoverBox").classList.toggle("hidden"));
