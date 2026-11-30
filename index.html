@@ -4,44 +4,86 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Aplicación de prueba creada con ChatGPT y GitHub.">
-  <title>Mi primera app | Prueba GitHub</title>
+  <meta name="description" content="Prueba de sincronización entre dispositivos con Supabase.">
+  <title>Mi primera app | GitHub + Supabase</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--muted:#9aabc3;--text:#f4f7fb;--accent:#65e0bd;--line:#263650}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1c3650 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
-    main{width:min(100%,760px)}.top{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-bottom:26px}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
-    .card{background:linear-gradient(145deg,rgba(23,37,58,.97),rgba(15,25,42,.97));border:1px solid var(--line);border-radius:24px;padding:clamp(24px,6vw,48px);box-shadow:0 24px 80px #0005}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1c3650 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px}
+    main{width:min(100%,760px)}.top{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:0 0 20px}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+    .card{background:linear-gradient(145deg,rgba(23,37,58,.97),rgba(15,25,42,.97));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,40px);box-shadow:0 24px 80px #0005}
     .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #32675f;background:#173b3a;color:var(--accent);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:650}
-    h1{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-.04em;margin:22px 0 14px}h1 span{color:var(--accent)}p{color:var(--muted);max-width:570px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 30px}button,a.btn{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s,opacity .15s}button:hover,a.btn:hover{transform:translateY(-2px)}.primary{background:var(--accent);color:#09211d}.secondary{background:#24334b;color:var(--text);border:1px solid #354964}
-    .status{border:1px solid var(--line);background:#0c1728;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px}.status strong{display:block}.status small{color:var(--muted)}.check{width:36px;height:36px;border-radius:11px;background:#173b3a;color:var(--accent);display:grid;place-items:center;font-size:20px}
-    footer{color:#71839d;text-align:center;font-size:12px;margin-top:20px}
-    @media(max-width:480px){body{padding:14px}.card{border-radius:18px}.actions>*{width:100%;text-align:center}}
+    h1{font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.04em;margin:20px 0 12px}h1 span{color:var(--accent)}p{color:var(--muted)}
+    .status{border:1px solid var(--line);background:#0c1728;border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin:22px 0}.check{width:34px;height:34px;border-radius:11px;background:#173b3a;color:var(--accent);display:grid;place-items:center}
+    form{display:flex;gap:10px;margin:18px 0 14px}input{min-width:0;flex:1;background:#0c1728;border:1px solid #354964;border-radius:12px;padding:13px 14px;color:var(--text);font:inherit}button{border:0;border-radius:12px;padding:12px 17px;background:var(--accent);color:#09211d;font:inherit;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+    .list{display:grid;gap:9px;margin-top:16px}.item{padding:12px 14px;border:1px solid var(--line);background:#0c1728;border-radius:12px;overflow-wrap:anywhere}.item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    #notice{min-height:24px;color:var(--accent);font-size:14px}footer{color:#71839d;text-align:center;font-size:12px;margin-top:18px}
+    @media(max-width:520px){form{flex-direction:column}button{width:100%}}
   </style>
 </head>
 <body>
-  <main>
-    <div class="top"><span class="dot"></span> PROYECTO DE PRUEBA · GITHUB</div>
-    <section class="card">
-      <span class="tag">✓ Proyecto conectado</span>
-      <h1>¡Hola! Esta es tu <span>primera app.</span></h1>
-      <p>Una página web de prueba creada desde ChatGPT y guardada directamente en tu repositorio de GitHub. Ya tienes una base para empezar a construir.</p>
-      <div class="actions">
-        <button class="primary" id="testButton">Probar aplicación</button>
-        <a class="btn secondary" href="https://github.com/adrianrojash-oss/app-prueba-supabase-" target="_blank" rel="noopener">Ver en GitHub ↗</a>
-      </div>
-      <div class="status" aria-live="polite">
-        <div class="check">✓</div>
-        <div><strong id="statusTitle">Todo listo</strong><small id="statusText">HTML, CSS y JavaScript funcionando.</small></div>
-      </div>
-    </section>
-    <footer>Hecho para aprender · Puedes modificar esta página cuando quieras.</footer>
-  </main>
-  <script>
-    document.getElementById('testButton').addEventListener('click',()=>{
-      document.getElementById('statusTitle').textContent='¡Funciona correctamente!';
-      document.getElementById('statusText').textContent='El botón ejecutó JavaScript en tu navegador.';
-    });
-  </script>
+<main>
+  <div class="top"><span class="dot"></span> PRUEBA · GITHUB + SUPABASE</div>
+  <section class="card">
+    <span class="tag">✓ Página publicada</span>
+    <h1>Tu app, <span>en la nube.</span></h1>
+    <p>Escribe un mensaje y guárdalo. Después abre esta misma página desde otro celular o computador: el mensaje debe aparecer también allí.</p>
+    <div class="status"><div class="check">✓</div><div><strong id="connection">Conectando con Supabase…</strong><small id="connectionInfo">Base de datos compartida para esta prueba.</small></div></div>
+    <h2>Mensaje de prueba</h2>
+    <form id="messageForm">
+      <input id="messageInput" maxlength="300" placeholder="Escribe algo aquí…" autocomplete="off" required>
+      <button id="saveButton" type="submit">Guardar mensaje</button>
+    </form>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <h2>Mensajes guardados</h2>
+    <div class="list" id="messageList"><div class="item">Cargando mensajes…</div></div>
+  </section>
+  <footer>Prueba de sincronización · No guardes información privada en esta versión.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://svwppyiycxihbhmgbfdu.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_RYs39Z9d5r5CGneufDl8hg_xwWZGQ6K";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const list = document.getElementById("messageList");
+  const notice = document.getElementById("notice");
+  const saveButton = document.getElementById("saveButton");
+
+  async function loadMessages() {
+    const { data, error } = await db.from("prueba_chat_sync").select("id,mensaje,creado_en").order("creado_en", {ascending:false}).limit(30);
+    if (error) {
+      list.innerHTML = '<div class="item">No se pudieron cargar los mensajes.</div>';
+      document.getElementById("connection").textContent = "Revisa la conexión";
+      document.getElementById("connectionInfo").textContent = error.message;
+      return;
+    }
+    document.getElementById("connection").textContent = "Conectado a Supabase";
+    document.getElementById("connectionInfo").textContent = "Los mensajes se guardan en la nube.";
+    list.replaceChildren();
+    if (!data.length) {
+      const empty=document.createElement("div"); empty.className="item"; empty.textContent="Todavía no hay mensajes. ¡Agrega el primero!"; list.append(empty); return;
+    }
+    for (const row of data) {
+      const item=document.createElement("div"); item.className="item";
+      const message=document.createElement("div"); message.textContent=row.mensaje;
+      const date=document.createElement("small"); date.textContent=new Date(row.creado_en).toLocaleString("es-CL");
+      item.append(message,date); list.append(item);
+    }
+  }
+
+  document.getElementById("messageForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const input=document.getElementById("messageInput");
+    const mensaje=input.value.trim();
+    if (!mensaje) return;
+    saveButton.disabled=true; saveButton.textContent="Guardando…"; notice.textContent="";
+    const { error } = await db.from("prueba_chat_sync").insert({mensaje});
+    saveButton.disabled=false; saveButton.textContent="Guardar mensaje";
+    if (error) { notice.textContent="No se pudo guardar: "+error.message; return; }
+    input.value=""; notice.textContent="¡Mensaje guardado! Ya puedes verlo desde otro dispositivo.";
+    await loadMessages();
+  });
+
+  loadMessages();
+</script>
 </body>
 </html>
